@@ -1,0 +1,21 @@
+region: local
+logLevel: info
+
+image:
+  repository: ghcr.io/bhargav0605/shop-api
+  tag: "0.1.0"
+
+resources:
+  requests: {cpu: 25m, memory: 32Mi}
+  limits: {memory: 64Mi}
+
+services:
+  order:
+    replicas: 1
+    nextUrl: http://payment:8080/pay
+    trafficRps: "2"
+  payment:
+    replicas: 1
+    nextUrl: http://inventory:8080/reserve
+  inventory:
+    replicas: 1
