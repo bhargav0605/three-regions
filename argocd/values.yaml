@@ -1,0 +1,10 @@
+dex:
+  enabled: false       # login with Google, Okta and so on
+
+notifications:
+  enabled: false       # Slack and email alerts
+
+server:
+  service:
+    type: NodePort
+    nodePortHttps: 30443
